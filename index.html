@@ -8,32 +8,27 @@
 <title>サービス稼働状況 | ChanPro</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-:root{--navy:#101a35;--blue:#4169f5;--green:#159b62;--red:#dc4354;--amber:#c18419;--ink:#17233c;--muted:#71809a;--line:#e6ebf3;--bg:#f4f7fc;--white:#fff}
+:root{--navy:#101a35;--blue:#4169f5;--green:#159b62;--red:#dc4354;--amber:#c18419;--ink:#17233c;--muted:#71809a;--line:#e6ebf3;--bg:#f4f7fc}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif}
-a{color:inherit}
 .topbar{background:linear-gradient(120deg,#101a35,#1b2d57);color:#fff;padding:17px 20px}
 .top-inner{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}
 .brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:850;letter-spacing:.2px}
 .brand-mark{width:37px;height:37px;border-radius:11px;background:linear-gradient(145deg,#6d8bff,#3155e8);display:grid;place-items:center;font-size:18px;box-shadow:0 5px 15px #0003}
-.brand span{color:#8fa8ff}
-.top-caption{font-size:11px;color:#c2cce2;letter-spacing:1.5px}
+.brand span{color:#8fa8ff}.top-caption{font-size:11px;color:#c2cce2;letter-spacing:1.5px}
 main{max-width:1080px;margin:auto;padding:29px 20px 55px}
 .page-intro{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:21px}
 .eyebrow{font-size:11px;font-weight:800;color:var(--blue);letter-spacing:1.7px}
-h1{font-size:25px;letter-spacing:-.5px;margin:3px 0 2px}
-.intro-text{color:var(--muted);font-size:13px;margin:0}
+h1{font-size:25px;letter-spacing:-.5px;margin:3px 0 2px}.intro-text{color:var(--muted);font-size:13px;margin:0}
 .updated{font-size:11px;color:var(--muted);text-align:right;white-space:nowrap}
 .hero{position:relative;overflow:hidden;border-radius:19px;padding:25px 27px;margin-bottom:17px;background:linear-gradient(115deg,#e8f8ef,#f4fcf7);border:1px solid #c8ead5;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .hero:after{content:"";position:absolute;width:220px;height:220px;border:35px solid #fff8;border-radius:50%;right:8%;top:-130px}
 .hero.bad{background:linear-gradient(115deg,#fff0f1,#fff8f8);border-color:#f3c9cf}
 .hero.warn{background:linear-gradient(115deg,#fff7e7,#fffcf5);border-color:#f1dfb8}
 .hero.info{background:linear-gradient(115deg,#edf2ff,#f8faff);border-color:#d5defb}
-.hero-content{position:relative;z-index:1}
-.hero-kicker{font-size:10px;font-weight:850;letter-spacing:1.5px;color:#668071}
+.hero-content{position:relative;z-index:1}.hero-kicker{font-size:10px;font-weight:850;letter-spacing:1.5px;color:#668071}
 .hero.bad .hero-kicker{color:#a85a64}.hero.warn .hero-kicker{color:#9a762f}.hero.info .hero-kicker{color:#6277b6}
-.hero-title{font-size:25px;font-weight:850;line-height:1.35;margin:5px 0}
-.hero-desc{font-size:13px;color:#5e7180;margin:0}
+.hero-title{font-size:25px;font-weight:850;line-height:1.35;margin:5px 0}.hero-desc{font-size:13px;color:#5e7180;margin:0}
 .hero.bad .hero-desc{color:#86636a}.hero.warn .hero-desc{color:#87754e}
 .hero-symbol{position:relative;z-index:1;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--green);font-size:26px;box-shadow:0 5px 18px #1b4b2512;flex:none}
 .hero.bad .hero-symbol{color:var(--red)}.hero.warn .hero-symbol{color:var(--amber)}.hero.info .hero-symbol{color:var(--blue)}
@@ -41,19 +36,14 @@ h1{font-size:25px;letter-spacing:-.5px;margin:3px 0 2px}
 .pill{background:#fff;border:1px solid var(--line);border-radius:30px;padding:6px 11px;font-size:11px;color:#687791}
 .pill b{color:var(--ink);margin-right:4px}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:28px 0 13px}
-h2{font-size:16px;margin:0;font-weight:850}
-.section-sub{font-size:11px;color:var(--muted);margin-top:2px}
+h2{font-size:16px;margin:0;font-weight:850}.section-sub{font-size:11px;color:var(--muted);margin-top:2px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .metric,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 4px 16px #1b2d5708}
-.metric{padding:16px 18px}
-.metric-label{font-size:11px;color:var(--muted);font-weight:650}
-.metric-value{font-size:25px;font-weight:850;letter-spacing:-.5px;margin-top:5px}
-.metric-sub{font-size:10px;color:#9aa5b7;margin-top:1px}
-.panel{padding:18px 19px}
-.chart-wrap{height:155px;position:relative}
+.metric{padding:16px 18px}.metric-label{font-size:11px;color:var(--muted);font-weight:650}
+.metric-value{font-size:25px;font-weight:850;letter-spacing:-.5px;margin-top:5px}.metric-sub{font-size:10px;color:#9aa5b7;margin-top:1px}
+.panel{padding:18px 19px}.chart-wrap{height:155px;position:relative}
 .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-bottom:12px}
-.legend span{display:flex;align-items:center;gap:6px}
-.legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
 .chart-note{font-size:10px;color:var(--muted);margin-top:11px}
 .feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .feature{border:1px solid var(--line);border-radius:13px;padding:14px 15px;background:#fff;min-width:0}
@@ -72,15 +62,13 @@ button{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:75
 button:disabled{opacity:.55;cursor:wait}
 .history-count{font-size:11px;color:var(--muted);margin-bottom:5px}
 .event{display:grid;grid-template-columns:150px minmax(0,1fr);gap:13px;padding:13px 0;border-top:1px solid #edf0f5}
-.event:first-child{border-top:0}
-.event-time{font-size:11px;color:var(--muted)}
-.event-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.event-title strong{font-size:12px}
+.event:first-child{border-top:0}.event-time{font-size:11px;color:var(--muted)}
+.event-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.event-title strong{font-size:12px}
 .event-message{font-size:12px;color:#687791;margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .empty{padding:23px 10px;text-align:center;color:#929db0;font-size:12px}
 .error{display:none;background:#fff0f1;border:1px solid #f2c9ce;color:#a52d3b;padding:12px 14px;border-radius:11px;margin-top:15px;font-size:12px;white-space:pre-wrap}
-.error.show{display:block}
-.footer{border-top:1px solid var(--line);margin-top:35px;padding-top:18px;text-align:center;color:#9aa5b7;font-size:10px;line-height:2}
+.error.show{display:block}.footer{border-top:1px solid var(--line);margin-top:35px;padding-top:18px;text-align:center;color:#9aa5b7;font-size:10px;line-height:2}
+.monitor-note{font-size:11px;color:var(--muted);margin-top:10px}
 @media(max-width:700px){main{padding:23px 14px 42px}.topbar{padding:13px 15px}.page-intro{align-items:flex-start;flex-direction:column}.updated{text-align:left}.hero{padding:21px 19px}.hero-title{font-size:21px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:14px}.metric-value{font-size:22px}.feature-grid{grid-template-columns:1fr}.chart-wrap{height:135px}}
 @media(max-width:430px){.grid{gap:8px}.metric{padding:12px}.metric-value{font-size:19px}.metric-label{font-size:10px}.event{grid-template-columns:1fr;gap:3px}.hero-symbol{width:44px;height:44px;font-size:21px}}
 </style>
@@ -93,7 +81,7 @@ button:disabled{opacity:.55;cursor:wait}
     <div class="updated" id="updated">データ取得中...</div>
   </div>
   <section class="hero info" id="hero"><div class="hero-content"><div class="hero-kicker">CURRENT SERVICE STATUS</div><div class="hero-title" id="headline">状況を確認しています</div><p class="hero-desc" id="detail">最新の稼働状況を取得しています...</p></div><div class="hero-symbol" id="heroSymbol">…</div></section>
-  <div class="pills"><div class="pill">最終監視 <b id="lastChecked">--</b></div><div class="pill">自動更新 <b>30秒・60秒</b></div><div class="pill">表示時刻 <b>日本標準時</b></div></div>
+  <div class="pills"><div class="pill">最終監視 <b id="lastChecked">--</b></div><div class="pill">自動更新 <b>60秒</b></div><div class="pill">表示時刻 <b>日本標準時</b></div></div>
 
   <div class="section-head"><div><h2>稼働状況の推移</h2><div class="section-sub">過去24時間・30分ごとの監視結果</div></div></div>
   <section class="panel"><div class="legend"><span><i style="background:#159b62"></i>正常</span><span><i style="background:#dc4354"></i>異常</span><span><i style="background:#cbd5e1"></i>データなし</span></div><div class="chart-wrap"><canvas id="uptimeChart"></canvas></div><div class="chart-note">各時間帯に1回でも異常があった場合は赤色で表示します。</div></section>
@@ -101,12 +89,16 @@ button:disabled{opacity:.55;cursor:wait}
   <div class="section-head"><div><h2>応答速度の推移</h2><div class="section-sub">過去24時間・30分ごとの平均応答時間</div></div></div>
   <section class="panel"><div class="legend"><span><i style="background:#4169f5"></i>平均応答時間</span></div><div class="chart-wrap"><canvas id="responseChart"></canvas></div><div class="chart-note">応答時間の記録がない時間帯はグラフに表示しません。</div></section>
 
-  <div class="section-head"><div><h2>機能別ステータス</h2><div class="section-sub">各機能の最新の状態</div></div></div>
+  <div class="section-head"><div><h2>機能別ステータス</h2><div class="section-sub">同じ機能に属する複数の記録をまとめて判定します。異常が1つでもあれば正常より異常を優先します。</div></div></div>
   <section class="panel"><div class="feature-grid" id="features"><div class="empty">機能情報を取得しています...</div></div></section>
 
   <div class="section-head"><div><h2>お知らせ・稼働履歴</h2><div class="section-sub">障害、復旧、調査、メンテナンスの記録</div></div></div>
   <section class="panel">
-    <div class="toolbar"><div class="filters"><select id="days" aria-label="表示期間"><option value="1">直近1日</option><option value="7">直近7日</option><option value="30" selected>直近30日</option><option value="90">直近90日</option></select><select id="featureFilter" aria-label="機能で絞り込み"><option value="">すべての機能</option></select><select id="statusFilter" aria-label="状態で絞り込み"><option value="">すべての状態</option><option>停止</option><option>稼働中</option><option>不具合</option><option>調査中</option><option>メンテナンス</option></select></div><button id="refresh" type="button">更新する</button></div>
+    <div class="toolbar"><div class="filters">
+      <select id="days" aria-label="表示期間"><option value="1">直近1日</option><option value="7">直近7日</option><option value="30" selected>直近30日</option><option value="90">直近90日</option></select>
+      <select id="featureFilter" aria-label="機能で絞り込み"><option value="">すべての機能</option></select>
+      <select id="statusFilter" aria-label="状態で絞り込み"><option value="">すべての状態</option><option value="error">APIエラー</option><option value="blocked">機能停止</option><option value="maintenance">メンテナンス</option><option value="investigating">調査中</option></select>
+    </div><button id="refresh" type="button">更新する</button></div>
     <div class="history-count" id="count"></div><div id="history"><div class="empty">履歴を取得しています...</div></div>
   </section>
 
@@ -119,25 +111,26 @@ button:disabled{opacity:.55;cursor:wait}
     <div class="metric"><div class="metric-label">最終確認結果</div><div class="metric-value" id="last">--</div><div class="metric-sub">Last check status</div></div>
     <div class="metric"><div class="metric-label">監視成功率</div><div class="metric-value" id="rate">--</div><div class="metric-sub">Observed success rate</div></div>
   </div>
-
+  <div class="monitor-note" id="monitorNote">監視データがない場合は、データ不足として扱います。</div>
   <div class="error" id="error" role="status"></div>
-  <footer class="footer"><div><strong>ChanPro Service Status</strong></div><div>監視データに基づき自動更新しています。表示内容は監視システムの記録をもとにしています。</div><div>監視情報：30秒ごとに更新 / 稼働グラフ：60秒ごとに更新</div><div id="checked">最終データ取得：--</div></footer>
+  <footer class="footer"><div><strong>ChanPro Service Status</strong></div><div>監視データとサーバーログをもとに自動更新しています。</div><div>機能別ステータスは最新の有効な記録を機能ごとにまとめて判定します。</div><div id="checked">最終データ取得：--</div></footer>
 </main>
 <script>
 "use strict";
+const STATUS_API="https://chanpro-gather.vercel.app/api/status";
 const METRICS_URL="https://minatopi.github.io/chanpro-gather-surveillance/metrics.json";
-const AXIOM={URL:"https://api.axiom.co",API_TOKEN:"xaat-f94473d7-99a5-42d1-ba3c-44ca760a2b97",DATASET:"chanpro"};
 const JST="Asia/Tokyo",BUCKET=30*60*1000,PERIODS=48,$=id=>document.getElementById(id);
-let uptimeChart=null,responseChart=null,featureLogs=[],metricsHistory=[],busy=false,metricsServerUp=null;
+let uptimeChart=null,responseChart=null,snapshot=null,metricsHistory=[],busy=false,metricsServerUp=null;
 const number=n=>Number(n||0).toLocaleString("ja-JP");
 const formatDate=value=>value?new Date(value).toLocaleString("ja-JP",{timeZone:JST,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}):"--";
-const normalizeStatus=status=>status==="復旧"?"稼働中":status;
-const statusClass=status=>["停止","不具合","調査中","メンテナンス"].includes(status)?status:"";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function el(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined&&text!==null)node.textContent=text;return node}
+function showError(message){$("error").textContent=message;$("error").classList.add("show")}
+function clearError(){$("error").textContent="";$("error").classList.remove("show")}
 function aggregate(history){
  const now=Date.now(),end=Math.floor(now/BUCKET)*BUCKET,start=end-(PERIODS-1)*BUCKET;
  const buckets=Array.from({length:PERIODS},(_,i)=>({time:start+i*BUCKET,success:0,failed:0,count:0,response:0,responseCount:0}));
- history.forEach(item=>{const t=new Date(item.timestamp).getTime();if(!Number.isFinite(t)||t<start||t>=end+BUCKET)return;const b=buckets[Math.floor((t-start)/BUCKET)];if(!b)return;b.count++;if(item.is_up)b.success++;else b.failed++;const r=Number(item.response_time_ms);if(item.response_time_ms!=null&&Number.isFinite(r)&&r>=0){b.response+=r;b.responseCount++}});
+ (history||[]).forEach(item=>{const t=new Date(item.timestamp).getTime();if(!Number.isFinite(t)||t<start||t>=end+BUCKET)return;const b=buckets[Math.floor((t-start)/BUCKET)];if(!b)return;b.count++;if(item.is_up)b.success++;else b.failed++;const r=Number(item.response_time_ms);if(item.response_time_ms!=null&&Number.isFinite(r)&&r>=0){b.response+=r;b.responseCount++}});
  buckets.forEach(b=>b.avgResponse=b.responseCount?b.response/b.responseCount:null);return buckets;
 }
 function chartLabels(data){return data.map(b=>new Date(b.time).toLocaleString("ja-JP",{timeZone:JST,month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}))}
@@ -151,91 +144,85 @@ function renderCharts(history){
  else responseChart=new Chart($("responseChart"),{type:"line",data:{labels,datasets:[{label:"平均応答時間",data:responseValues,borderColor:"#4169f5",backgroundColor:"rgba(65,105,245,.09)",pointBackgroundColor:pointColors,pointBorderColor:pointColors,pointRadius:3,pointHoverRadius:5,borderWidth:2,tension:.3,fill:true,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw==null?"データなし":`平均応答時間: ${Math.round(c.raw).toLocaleString("ja-JP")} ms`}}},scales:{x:{grid:{display:false},ticks:{color:"#71809a",maxTicksLimit:12,maxRotation:0,font:{size:9}}},y:{beginAtZero:true,ticks:{color:"#71809a",callback:v=>v+" ms"},grid:{color:"#edf0f5"}}}}});
 }
 function renderMetrics(json){
- const data=json["chanpro-gather"];if(!data||!data.stats)throw Error("監視データの形式が正しくありません");
- const s=data.stats,h=Array.isArray(data.history)?data.history:[],up=s.last_status==="UP",total=Number(s.total_checks||0),success=Number(s.success_checks||0),failed=Number(s.failed_checks||0),rate=total?success/total*100:0;
- metricsServerUp=up;
+ const data=json?.["chanpro-gather"];
+ if(!data?.stats){metricsServerUp=null;metricsHistory=[];["success","failed","total","response","last","rate"].forEach(id=>$(id).textContent="--");$("lastChecked").textContent="--";$("monitorNote").textContent="監視データがありません。データ不足として扱います。";renderCharts([]);return}
+ const s=data.stats,h=Array.isArray(data.history)?data.history:[],up=String(s.last_status||"").toUpperCase()==="UP",total=Number(s.total_checks||0),success=Number(s.success_checks||0),failed=Number(s.failed_checks||0),rate=total?success/total*100:null;
+ metricsServerUp=up;metricsHistory=h;
  $("success").textContent=number(success);$("failed").textContent=number(failed);$("total").textContent=number(total);
  $("response").textContent=s.avg_response_time_ms!=null?number(Math.round(s.avg_response_time_ms))+" ms":"--";
- $("last").textContent=up?"UP":"DOWN";$("rate").textContent=rate.toFixed(1)+"%";
- $("lastChecked").textContent=formatDate(s.last_checked);
- updateHeroFromFeatures();
- metricsHistory=h;renderCharts(h);
+ $("last").textContent=s.last_status||"--";$("rate").textContent=rate==null?"--":rate.toFixed(1)+"%";
+ $("lastChecked").textContent=formatDate(s.last_checked);$("monitorNote").textContent="監視システムの最新結果："+(up?"正常": "異常");
+ renderCharts(h);
 }
-function getLatestFeatures(){
- const latest=new Map();
- featureLogs.forEach(item=>{if(!item.feature)return;const old=latest.get(item.feature),time=new Date(item._time).getTime();if(!old||time>new Date(old._time).getTime())latest.set(item.feature,item)});
- return [...latest.values()].sort((a,b)=>String(a.feature).localeCompare(String(b.feature),"ja"));
-}
-function updateHeroFromFeatures(){
- const latest=getLatestFeatures();
- const issues=latest.filter(x=>["停止","不具合","メンテナンス","調査中"].includes(normalizeStatus(x.status)));
+const severity={正常:0,"調査中":1,"メンテナンス":2,"不具合":3,"停止":4};
+function renderHero(features){
+ const issues=(features||[]).filter(f=>(severity[f.state]||0)>0);
+ const serverBad=metricsServerUp===false;
  const hero=$("hero");hero.classList.remove("bad","warn","info");
- if(metricsServerUp===false){
-  hero.classList.add("bad");$("headline").textContent="ChanProのサーバーで異常を検知しています";$("detail").textContent="現在、サーバーの稼働に問題が発生しています。復旧状況を確認しています。";$("heroSymbol").textContent="!";
-  return;
- }
- if(issues.length){
-  const first=issues[0],name=first.feature||"一部機能",status=normalizeStatus(first.status);
-  if(status==="停止"||status==="不具合"){
-   hero.classList.add("bad");$("headline").textContent=name+"が現在"+status+"です";$("detail").textContent=first.message||"現在この機能に問題が発生しています。復旧に向けて対応しています。";$("heroSymbol").textContent="!";
-  }else if(status==="メンテナンス"){
-   hero.classList.add("warn");$("headline").textContent=name+"が現在メンテナンス中です";$("detail").textContent=first.message||"メンテナンスを実施しています。ご不便をおかけします。";$("heroSymbol").textContent="⚙";
-  }else{
-   hero.classList.add("info");$("headline").textContent=name+"が現在調査中です";$("detail").textContent=first.message||"現在、状況を確認しています。新しい情報が入り次第お知らせします。";$("heroSymbol").textContent="…";
-  }
-  return;
- }
- if(latest.length||metricsServerUp===true){
-  $("headline").textContent="すべてのサービスが正常に稼働しています";$("detail").textContent="現在、確認できる障害・メンテナンス情報はありません。";$("heroSymbol").textContent="✓";
+ if(serverBad||issues.some(f=>["停止","不具合"].includes(f.state))){
+  hero.classList.add("bad");
+  const names=issues.filter(f=>["停止","不具合"].includes(f.state)).map(f=>f.name);
+  $("headline").textContent=serverBad&&!names.length?"ChanProのサーバー監視で異常を検知": "一部の機能で停止・不具合を検知";
+  $("detail").textContent=[...names,serverBad?"サーバー監視":""].filter(Boolean).join("、")+" に異常があります。正常な記録が別にあっても、同じ機能の異常を優先して表示します。";
+  $("heroSymbol").textContent="!";
+ }else if(issues.length){
+  hero.classList.add("warn");$("headline").textContent="一部の機能で確認が必要です";
+  $("detail").textContent=issues.map(f=>f.name+"（"+f.state+"）").join("、")+"。";$("heroSymbol").textContent="!";
+ }else{
+  $("headline").textContent="すべてのサービスが正常に稼働しています";
+  $("detail").textContent="最新の有効な記録に異常はありません。ログがない機能やデータ不足も正常として扱っています。";
+  $("heroSymbol").textContent="✓";
  }
 }
 function renderFeatures(){
- const latest=getLatestFeatures(),container=$("features");container.replaceChildren();
- if(!latest.length){container.append(el("div","empty","現在、表示できる機能情報はありません。"));return}
- latest.forEach(item=>{const status=normalizeStatus(item.status)||"不明",card=el("article","feature"),top=el("div","feature-top"),badge=el("span","badge "+statusClass(status),status);
- top.append(el("div","feature-name",item.feature),badge);card.append(top);
- if(item.message)card.append(el("p","feature-message",item.message));
- card.append(el("div","feature-time","最終更新："+formatDate(item._time)));container.append(card)});
+ const features=snapshot?.features||[],container=$("features");container.replaceChildren();
+ if(!features.length){container.append(el("div","empty","機能情報がありません。データ不足として正常扱いにしています。"));renderHero([]);return}
+ features.forEach(item=>{
+  const status=item.state||"正常",card=el("article","feature"),top=el("div","feature-top");
+  top.append(el("div","feature-name",item.name),el("span","badge "+(["停止","不具合"].includes(status)?status:status==="正常"?"":status),status));
+  card.append(top);
+  if(item.message)card.append(el("p","feature-message",item.message));
+  card.append(el("div","feature-time","最終記録："+formatDate(item.last_seen)+" ・ リクエスト "+number(item.requests)+"件 ・ エラー "+number(item.errors)+"件"));
+  container.append(card);
+ });
  const select=$("featureFilter"),selected=select.value;select.replaceChildren(new Option("すべての機能",""));
- [...new Set(featureLogs.map(x=>x.feature).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ja")).forEach(name=>select.add(new Option(name,name)));
- select.value=selected;
- updateHeroFromFeatures();
+ features.forEach(f=>select.add(new Option(f.name,f.key)));select.value=selected;
+ renderHero(features);
 }
 function renderHistory(){
- const days=Number($("days").value),feature=$("featureFilter").value,status=$("statusFilter").value,cutoff=Date.now()-days*86400000;
- const rows=featureLogs.filter(item=>{const time=new Date(item._time).getTime();return time>=cutoff&&(!feature||item.feature===feature)&&(!status||normalizeStatus(item.status)===status)}).sort((a,b)=>new Date(b._time)-new Date(a._time)).slice(0,300);
- $("count").textContent=rows.length+"件の記録";const box=$("history");box.replaceChildren();
+ const rows=(snapshot?.events||[]).filter(e=>(!$("featureFilter").value||e.feature===$("featureFilter").value)&&(!$("statusFilter").value||e.kind===$("statusFilter").value));
+ const box=$("history");box.replaceChildren();$("count").textContent=rows.length+"件の記録";
  if(!rows.length){box.append(el("div","empty","該当する履歴はありません。"));return}
- rows.forEach(item=>{const row=el("div","event"),time=el("div","event-time",formatDate(item._time)),body=el("div",""),head=el("div","event-title"),status=normalizeStatus(item.status)||"不明";
- head.append(el("strong","",item.feature||"機能名不明"),el("span","badge "+statusClass(status),status));
- body.append(head);if(item.message)body.append(el("p","event-message",item.message));row.append(time,body);box.append(row)});
+ rows.slice(0,200).forEach(item=>{
+  const row=el("div","event"),body=el("div",""),head=el("div","event-title");
+  const labels={error:"APIエラー",blocked:"機能停止",maintenance:"メンテナンス",investigating:"調査中"};
+  head.append(el("strong","",item.feature_name||item.feature),el("span","badge "+(item.kind==="error"||item.kind==="blocked"?"不具合":item.kind),labels[item.kind]||"異常"));
+  body.append(head);if(item.message)body.append(el("p","event-message",item.message));
+  row.append(el("div","event-time",formatDate(item.time)),body);box.append(row);
+ });
 }
-async function fetchFeatureLogs(){
- const days=Number($("days").value),apl="['"+AXIOM.DATASET+"'] | where _time > ago("+days+'d) | where type == "feature_status" | sort by _time desc | take 300';
- const response=await fetch(AXIOM.URL.replace(/\/+$/,"")+"/v1/datasets/_apl?format=legacy",{method:"POST",headers:{Authorization:"Bearer "+AXIOM.API_TOKEN,"Content-Type":"application/json"},body:JSON.stringify({apl})});
- const result=await response.json().catch(()=>({}));if(!response.ok)throw Error(result.message||"Axiom HTTP "+response.status);
- let records=[];
- if(Array.isArray(result.matches))records=result.matches.map(x=>Object.assign({_time:x._time},x.data||{}));
- else{const table=result.tables&&result.tables[0];if(table){const count=(table.columns[0]||[]).length;for(let i=0;i<count;i++){const row={};table.fields.forEach((field,index)=>row[field.name]=table.columns[index][i]);records.push(row)}}}
- featureLogs=records;renderFeatures();renderHistory();
-}
-function showError(message){$("error").textContent=message;$("error").classList.add("show")}
-function clearError(){$("error").textContent="";$("error").classList.remove("show")}
 async function updateAll(){
- if(busy)return;busy=true;$("refresh").disabled=true;$("refresh").textContent="更新中...";
- clearError();const errors=[];
- const tasks=await Promise.allSettled([
-  fetch(METRICS_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("監視メトリクス HTTP "+r.status);return r.json()}).then(renderMetrics),
-  fetchFeatureLogs()
+ if(busy)return;busy=true;$("refresh").disabled=true;$("refresh").textContent="更新中...";clearError();
+ const days=Number($("days").value||30);
+ const results=await Promise.allSettled([
+  fetch(STATUS_API+"?days="+days,{cache:"no-store"}).then(async r=>{const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||"機能ログを取得できませんでした");return d}),
+  fetch(METRICS_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("監視メトリクス HTTP "+r.status);return r.json()})
  ]);
- tasks.forEach((result,index)=>{if(result.status==="rejected")errors.push((index===0?"稼働メトリクス: ":"機能別ステータス: ")+result.reason.message)});
- $("updated").textContent="最終更新："+new Date().toLocaleTimeString("ja-JP",{timeZone:JST});
- $("checked").textContent="最終データ取得："+formatDate(new Date().toISOString());
+ const errors=[];
+ if(results[0].status==="fulfilled"){snapshot=results[0].value;renderFeatures();renderHistory()}
+ else errors.push("機能別ステータス："+results[0].reason.message);
+ if(results[1].status==="fulfilled")renderMetrics(results[1].value);
+ else{metricsServerUp=null;renderMetrics(null);errors.push("監視メトリクス："+results[1].reason.message)}
+ renderHero(snapshot?.features||[]);
+ const now=new Date().toISOString();$("updated").textContent="最終更新："+new Date(now).toLocaleTimeString("ja-JP",{timeZone:JST});
+ $("checked").textContent="最終データ取得："+formatDate(now);
+ if(results[0].status==="fulfilled")$("lastChecked").textContent=formatDate(snapshot.generated_at);
  if(errors.length)showError("一部の情報を取得できませんでした。\n"+errors.join("\n"));
  busy=false;$("refresh").disabled=false;$("refresh").textContent="更新する";
 }
-$("days").addEventListener("change",async()=>{try{clearError();await fetchFeatureLogs()}catch(e){showError("稼働履歴を取得できませんでした: "+e.message)}});
-$("featureFilter").addEventListener("change",renderHistory);$("statusFilter").addEventListener("change",renderHistory);
+$("days").addEventListener("change",updateAll);
+$("featureFilter").addEventListener("change",renderHistory);
+$("statusFilter").addEventListener("change",renderHistory);
 $("refresh").addEventListener("click",updateAll);
 updateAll();setInterval(updateAll,60000);
 </script>
